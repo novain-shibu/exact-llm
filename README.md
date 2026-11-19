@@ -10,6 +10,8 @@ attention included. It catches one changed weight out of 358 million, catches hi
 browser. Verification is measured on dense models up to 14B, on a native 1-bit model, and on a 14.3B-parameter mixture-of-experts
 model (Qwen1.5-MoE-A2.7B, 2.7B active), where it also catches a token sent to the wrong expert.
 
+**New: exact training.** The same integer approach now covers training, unlearning and RL - see [exact-training](https://github.com/novain-shibu/exact-training) ([DOI 10.5281/zenodo.24370497](https://doi.org/10.5281/zenodo.24370497)).
+
 Floating-point sums give different low-order bits when they are added in a different order. That order changes with the
 hardware, kernel, batch and thread count. So today two honest servers return different numbers for the same request, nobody can
 re-check a provider's output, and a provider serving a quietly degraded model is hard to catch.
